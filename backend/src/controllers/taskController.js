@@ -1,8 +1,5 @@
 const Task = require('../models/Task');
 
-// @route   POST /api/v1/tasks
-// @desc    Create a new task
-// @access  Private
 exports.createTask = async (req, res, next) => {
   try {
     const { title, description, status, priority, dueDate, tags } = req.validatedData;
@@ -29,14 +26,10 @@ exports.createTask = async (req, res, next) => {
   }
 };
 
-// @route   GET /api/v1/tasks
-// @desc    Get all tasks for current user (or all tasks for admin)
-// @access  Private
 exports.getTasks = async (req, res, next) => {
   try {
     let query;
 
-    // Admin can see all tasks, users can only see their own
     if (req.user.role === 'admin') {
       query = Task.find();
     } else {
@@ -58,9 +51,6 @@ exports.getTasks = async (req, res, next) => {
   }
 };
 
-// @route   GET /api/v1/tasks/:id
-// @desc    Get a single task by ID
-// @access  Private
 exports.getTask = async (req, res, next) => {
   try {
     const task = await Task.findById(req.params.id)
@@ -74,7 +64,6 @@ exports.getTask = async (req, res, next) => {
       });
     }
 
-    // Check if user is owner or admin
     if (req.user.role !== 'admin' && task.owner.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
@@ -91,9 +80,6 @@ exports.getTask = async (req, res, next) => {
   }
 };
 
-// @route   PUT /api/v1/tasks/:id
-// @desc    Update a task
-// @access  Private
 exports.updateTask = async (req, res, next) => {
   try {
     let task = await Task.findById(req.params.id);
@@ -104,8 +90,6 @@ exports.updateTask = async (req, res, next) => {
         message: 'Task not found',
       });
     }
-
-    // Check if user is owner or admin
     if (req.user.role !== 'admin' && task.owner.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
@@ -113,7 +97,6 @@ exports.updateTask = async (req, res, next) => {
       });
     }
 
-    // Update fields
     const updateData = req.validatedData;
     Object.keys(updateData).forEach((key) => {
       task[key] = updateData[key];
@@ -131,9 +114,6 @@ exports.updateTask = async (req, res, next) => {
   }
 };
 
-// @route   DELETE /api/v1/tasks/:id
-// @desc    Delete a task
-// @access  Private
 exports.deleteTask = async (req, res, next) => {
   try {
     const task = await Task.findById(req.params.id);
@@ -145,7 +125,6 @@ exports.deleteTask = async (req, res, next) => {
       });
     }
 
-    // Check if user is owner or admin
     if (req.user.role !== 'admin' && task.owner.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
