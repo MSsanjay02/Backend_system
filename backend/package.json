@@ -1,0 +1,28 @@
+{
+  "name": "task-management-api",
+  "version": "1.0.0",
+  "description": "Scalable REST API with Authentication, Role-Based Access, and CRUD Operations",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["REST", "API", "JWT", "Authentication", "CRUD"],
+  "author": "Backend Intern",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.3",
+    "dotenv": "^16.0.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0",
+    "joi": "^17.9.2",
+    "cors": "^2.8.5",
+    "swagger-ui-express": "^4.6.2",
+    "swagger-jsdoc": "^6.2.8"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
